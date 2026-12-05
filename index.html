@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Usama Gohar – DevOps Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6fb;--surface:#fff;--ink:#14213d;--muted:#4d5b75;--line:#d5deec;--blue:#326ce5;--blue-ink:#fff;--ok:#1f8a5b;--gold:#9a6f00;--chip:#e8eefb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1729;--surface:#15233b;--ink:#e8eefc;--muted:#a3b2cf;--line:#2a3b5c;--blue:#7aa2ff;--blue-ink:#0d1729;--ok:#4cc38a;--gold:#e6c25a;--chip:#1e3053;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1729;--surface:#15233b;--ink:#e8eefc;--muted:#a3b2cf;--line:#2a3b5c;--blue:#7aa2ff;--blue-ink:#0d1729;--ok:#4cc38a;--gold:#e6c25a;--chip:#1e3053;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 22px}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;margin:0;line-height:1.15}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:1.7rem;font-weight:700;margin-bottom:6px}
+h3{font-size:1.35rem;font-weight:700}
+h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+section{margin-top:70px}
+.sub{color:var(--muted);margin-bottom:22px}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-bottom:44px;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--blue)}
+.eyebrow{color:var(--gold);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin-bottom:12px}
+.lede{font-size:1.2rem;color:var(--muted);margin-top:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;text-decoration:none;font-weight:500;border-radius:8px;padding:10px 18px;border:1px solid var(--blue);color:var(--blue)}
+.btn.main{background:var(--blue);color:var(--blue-ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:34px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem}.stat span{color:var(--muted);font-size:.85rem}
+.pods-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pods-head b{font-family:"Bricolage Grotesque",sans-serif}.pods-head span,.note{color:var(--muted);font-size:.88rem}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pod{border-radius:10px;border:2px dashed var(--line);padding:14px 12px;min-height:78px;color:var(--muted);transition:background .25s,border-color .25s}
+.pod strong{display:block;font-family:"Bricolage Grotesque",sans-serif}.pod small{font-size:.85rem}
+.pod.on{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:500 1rem "IBM Plex Sans",sans-serif;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--blue)}
+.go{background:var(--blue);color:var(--blue-ink)}.alt{background:transparent;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border-radius:999px;padding:3px 12px;font-size:.88rem}
+.chip.soft{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.proj{margin-bottom:22px}
+.tag{display:inline-block;font-size:.78rem;border-radius:6px;padding:2px 9px;margin-bottom:10px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);font-weight:700}
+.tag.wip{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.proj .chips{margin:12px 0 4px}
+.flow{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin-top:6px}
+.lane{margin-top:12px}.lane-l{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.nodes{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px 0}
+.node{background:var(--surface);border:1.5px solid var(--blue);border-radius:10px;padding:7px 12px;font-size:.88rem;line-height:1.25;text-align:center;font-weight:500}
+.node small{display:block;color:var(--muted);font-size:.73rem;font-weight:400}
+.arr{align-self:center;padding:0 7px;color:var(--blue);font-weight:800}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+code{font:500 .88em ui-monospace,Consolas,monospace;background:var(--chip);padding:1px 6px;border-radius:5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+ul.ck{list-style:none;margin:0;padding:0}ul.ck li{padding-left:24px;position:relative;margin-bottom:5px}
+ul.ck li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+ul.ck.todo li::before{content:"○";color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;column-gap:24px;align-items:center}
+.hero>*{grid-column:1}
+.hero>.loop{grid-column:2;grid-row:1/5;width:100%;height:auto;color:var(--ink)}
+.hero>.stats{grid-column:1/-1}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4rem)}
+.loop path{fill:none;stroke:var(--blue);stroke-width:10;stroke-linecap:round;stroke-opacity:.8}
+.loop .st text{font:800 19px "Bricolage Grotesque",sans-serif;fill:currentColor;letter-spacing:.04em}
+.loop circle{fill:var(--gold)}
+@media(max-width:800px){.hero{display:block}.hero>.loop{display:block;margin:10px 0 0}}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:0;font:500 .85rem/1.6 ui-monospace,Consolas,monospace;color:var(--ink)}
+.cnote{color:var(--muted);font-size:.82rem;margin:8px 0 0}
+pre code{background:none;padding:0;font:inherit}
+@media(prefers-reduced-motion:reduce){.loop circle{display:none}}
+footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:560px){.slots{gap:8px}.arr{padding:0 4px}}
+@media(prefers-reduced-motion:reduce){.pod{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+<header class="hero">
+    <div class="eyebrow">DevOps · Cloud · Islamabad, Pakistan</div>
+  <h1>Usama Gohar</h1>
+  <p class="lede">Software Engineering graduate and aspiring DevOps engineer who learns by building. I provision infrastructure with Terraform, ship containers with Docker, and run them on Kubernetes using CI/CD and GitOps.</p>
+  <div class="btns">
+    <a class="btn main" href="mailto:usamagohar26@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/Usama1442">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/usama-gohar-a33a35339">LinkedIn</a>
+  </div>
+  <svg class="loop" viewBox="150 25 500 250" role="img" aria-label="DevOps lifecycle: plan, code, build, test, release, deploy, operate, monitor">
+    <path d="M400,150 C340,40 170,40 170,150 C170,260 340,260 400,150 C460,40 630,40 630,150 C630,260 460,260 400,150 Z"/>
+    <g class="st"><text x="285" y="114" text-anchor="middle">PLAN</text><text x="285" y="142" text-anchor="middle">CODE</text><text x="285" y="170" text-anchor="middle">BUILD</text><text x="285" y="198" text-anchor="middle">TEST</text><text x="515" y="114" text-anchor="middle">RELEASE</text><text x="515" y="142" text-anchor="middle">DEPLOY</text><text x="515" y="170" text-anchor="middle">OPERATE</text><text x="515" y="198" text-anchor="middle">MONITOR</text></g>
+    <circle r="11"><animateMotion dur="9s" repeatCount="indefinite" path="M400,150 C340,40 170,40 170,150 C170,260 340,260 400,150 C460,40 630,40 630,150 C630,260 460,260 400,150 Z"/></circle>
+  </svg>
+  <div class="stats">
+    <div class="stat"><b>8</b><span>GitHub repositories</span></div>
+    <div class="stat"><b>9</b><span>hands-on projects</span></div>
+    <div class="stat"><b>AWS</b><span>EC2 deployed with Terraform</span></div>
+    <div class="stat"><b>2026</b><span>INFOTICS DevOps certified</span></div>
+  </div>
+</header>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="sub">Each project shows what I built, how the pieces connect, and what is still in progress.</p>
+
+  <article class="card proj" id="opspulse">
+    <span class="tag">Deployed and verified</span>
+    <h3>OpsPulse Health Monitor</h3>
+    <p style="margin-top:8px">A Python and Flask service that shows CPU, memory, disk, load average and uptime on a live dashboard, with probe endpoints for load balancers and Kubernetes and a Prometheus-format metrics endpoint.</p>
+    <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">psutil</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">AWS EC2</span><span class="chip">Nginx</span><span class="chip">Gunicorn</span></div>
+    <h4>How the services connect</h4>
+    <div class="flow" data-k="ops"></div>
+    <h4>How it works</h4>
+    <ol class="steps">
+      <li>The browser reaches Nginx on port 80, which acts as the reverse proxy.</li>
+      <li>Nginx forwards the request to Gunicorn on port 5000, which runs the Flask app.</li>
+      <li>Flask reads live system numbers through psutil and renders the dashboard or returns JSON.</li>
+      <li>Terraform created the EC2 instance and a security group that allows HTTP on port 80.</li>
+      <li>I verified the site in a browser, then ran <code>terraform destroy</code> to avoid ongoing AWS cost.</li>
+    </ol>
+    <h4>Endpoints</h4>
+    <div style="overflow-x:auto"><table>
+      <tr><th>Endpoint</th><th>Purpose</th></tr>
+      <tr><td><code>/</code></td><td>Live monitoring dashboard</td></tr>
+      <tr><td><code>/api/status</code></td><td>Current system status as JSON</td></tr>
+      <tr><td><code>/health</code></td><td>Is the application responding?</td></tr>
+      <tr><td><code>/ready</code></td><td>Readiness based on configured thresholds</td></tr>
+      <tr><td><code>/metrics</code></td><td>Metrics in Prometheus text format</td></tr>
+    </table></div>
+    <h4>Status</h4>
+    <div class="two">
+      <ul class="ck"><li>Flask app and dashboard</li><li>Health, readiness and metrics endpoints</li><li>Unit tests</li><li>Terraform for AWS</li><li>EC2 deployment verified, then destroyed</li></ul>
+      <ul class="ck todo"><li>Verify final Docker workflow</li><li>Verify Kubernetes deployment</li><li>Automated CI/CD with Jenkins</li><li>Ansible deployment automation</li><li>Prometheus and Grafana dashboards</li></ul>
+    </div>
+    <h4>Key commands</h4>
+    <pre><code>git clone https://github.com/Usama1442/opspulse-health-monitor.git
+cd opspulse-health-monitor
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python app.py                                # dashboard at http://127.0.0.1:5000
+python -m unittest discover -s tests -v      # run the tests
+cd terraform &amp;&amp; terraform init &amp;&amp; terraform plan &amp;&amp; terraform apply
+terraform destroy                            # clean up to avoid AWS cost</code></pre>
+    <p class="cnote">Typical commands for this workflow; file names and ports may differ in the repo.</p>
+    <p style="margin-top:18px"><a href="https://github.com/Usama1442/opspulse-health-monitor">View the repository</a></p>
+  </article>
+
+  <article class="card proj" id="cicd">
+    <span class="tag">Pipeline project</span>
+    <h3>DevOps Mini Project: CI/CD to Kubernetes</h3>
+    <p style="margin-top:8px">Every push to GitHub builds a Docker image, publishes it to a registry and runs on a lightweight Kubernetes cluster on AWS.</p>
+    <div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">GHCR</span><span class="chip">k3s</span><span class="chip">AWS EC2</span><span class="chip">Ansible</span></div>
+    <h4>Pipeline flow</h4>
+    <div class="flow" data-k="cicd"></div>
+    <h4>How it works</h4>
+    <ol class="steps">
+      <li>A push to GitHub triggers a GitHub Actions workflow.</li>
+      <li>The workflow builds a Docker image and publishes it to GitHub Container Registry (GHCR).</li>
+      <li>k3s on an AWS EC2 server runs the app with 2 replicas, exposed through a NodePort service.</li>
+      <li>Ansible automates the server configuration.</li>
+    </ol>
+    <h4>Key commands</h4>
+    <pre><code>git add . &amp;&amp; git commit -m "update" &amp;&amp; git push   # triggers GitHub Actions
+docker build -t app:latest .                       # what the workflow runs
+kubectl get pods                                   # 2 replicas on k3s
+kubectl get svc                                    # NodePort service
+ansible-playbook -i inventory playbook.yml         # configure the server</code></pre>
+    <p class="cnote">Typical commands for this workflow; file names and ports may differ in the repo.</p>
+    <p style="margin-top:14px"><a href="https://github.com/Usama1442/devops-mini-project">View the repository</a></p>
+  </article>
+
+  <article class="card proj" id="gitops">
+    <span class="tag">GitOps lab</span>
+    <h3>NGINX with Argo CD on Kubernetes</h3>
+    <p style="margin-top:8px">The cluster follows a GitHub repository instead of manual kubectl changes. Git is the source of truth.</p>
+    <div class="chips"><span class="chip">Kubernetes</span><span class="chip">Argo CD</span><span class="chip">NGINX</span><span class="chip">GitHub</span></div>
+    <h4>GitOps flow</h4>
+    <div class="flow" data-k="argo"></div>
+    <h4>Try it: the change I tested</h4>
+    <div class="card" style="padding:18px" aria-live="polite">
+      <div class="pods-head"><b id="status">deployment/nginx  2/2 ready</b><span>Argo CD lab, in miniature</span></div>
+      <div class="slots">
+        <div class="pod on"><strong>nginx-1</strong><small>Running</small></div>
+        <div class="pod on"><strong>nginx-2</strong><small>Running</small></div>
+        <div class="pod" id="third"><strong>nginx-3</strong><small id="thirdState">Not created</small></div>
+      </div>
+      <div class="row"><button class="go" id="scale" type="button">Change replicas to 3 in Git</button><button class="alt" id="reset" type="button">Reset to 2</button></div>
+      <p class="note" style="margin-top:10px">Illustration: replicas 2 → 3 in GitHub, then synced through Argo CD. Health, sync status and 3/3 pods verified.</p>
+    </div>
+    <h4>Key commands</h4>
+    <pre><code># change replicas: 2 -> 3 in the Deployment manifest, then
+git commit -am "scale nginx to 3" &amp;&amp; git push
+# sync the app in Argo CD (manual sync), then verify
+kubectl get deploy,pods -n &lt;namespace&gt;
+kubectl get svc -n &lt;namespace&gt;</code></pre>
+    <p class="cnote">Typical commands for this workflow; file names and ports may differ in the repo.</p>
+    <p style="margin-top:14px"><a href="https://github.com/Usama1442/argocd-student-lab">View the repository</a></p>
+  </article>
+
+  <article class="card proj" id="minikube">
+    <span class="tag">Kubernetes lab</span>
+    <h3>Kubernetes on Minikube</h3>
+    <p style="margin-top:8px">Nginx workloads on a local cluster, covering the core objects and troubleshooting with kubectl and YAML manifests.</p>
+    <div class="chips"><span class="chip">Minikube</span><span class="chip">kubectl</span><span class="chip">Deployments</span><span class="chip">Services</span><span class="chip">PV and PVC</span></div>
+    <h4>Objects and how they relate</h4>
+    <div class="flow" data-k="mini"></div>
+    <h4>Key commands</h4>
+    <pre><code>minikube start
+kubectl create namespace demo
+kubectl apply -f deployment.yaml -f service.yaml
+kubectl get pods,svc,pvc -n demo
+kubectl describe pod &lt;pod&gt; -n demo
+kubectl logs &lt;pod&gt; -n demo</code></pre>
+    <p class="cnote">Typical commands for this workflow; file names and ports may differ in the repo.</p>
+    
+  </article>
+
+  <article class="card proj" id="ansible">
+    <span class="tag">Automation lab</span>
+    <h3>Ansible Server Automation</h3>
+    <p style="margin-top:8px">Built a Linux server inventory, tested connectivity with Ansible ping, and automated an Nginx install using the package module with privilege escalation.</p>
+    <div class="chips"><span class="chip">Ansible</span><span class="chip">Linux</span><span class="chip">Nginx</span><span class="chip">SSH</span></div>
+    <h4>Automation flow</h4>
+    <div class="flow" data-k="ansible"></div>
+    <h4>Key commands</h4>
+    <pre><code>ansible all -i inventory -m ping
+ansible-playbook -i inventory install-nginx.yml --become</code></pre>
+    <p class="cnote">Typical commands for this workflow; file names and ports may differ in the repo.</p>
+    
+  </article>
+
+  <article class="card proj" id="node">
+    <span class="tag wip">In progress</span>
+    <h3>Full-Stack Node.js DevOps Project</h3>
+    <p style="margin-top:8px">A basic full-stack Node.js app, containerized with Docker and prepared for local Kubernetes. GitHub, CI/CD and AWS stages are planned.</p>
+    <div class="chips"><span class="chip">Node.js</span><span class="chip">Docker</span><span class="chip">Minikube</span></div>
+    <h4>Path</h4>
+    <div class="flow" data-k="node"></div>
+    <h4>Key commands</h4>
+    <pre><code>docker build -t node-app .
+docker run -p 3000:3000 node-app
+minikube start</code></pre>
+    <p class="cnote">Typical commands for this workflow; file names and ports may differ in the repo.</p>
+    
+  </article>
+
+  <div class="grid">
+    <div class="card"><h3 style="font-size:1.1rem">Containerized WordPress</h3><p style="margin:8px 0 0">Ran a WordPress website in Docker.</p></div>
+    <div class="card"><h3 style="font-size:1.1rem">Sports Club Management System</h3><p style="margin:8px 0 0">WordPress-based university final year project.</p></div>
+    <div class="card"><h3 style="font-size:1.1rem">Git and GitHub Practice</h3><p style="margin:8px 0 12px">Commits, branching, merging, reverting, pushing and a GitHub Actions workflow.</p><div class="flow" data-k="git" style="padding-bottom:10px"></div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3 style="font-size:1.1rem;margin-bottom:10px">Cloud and IaC</h3><div class="chips"><span class="chip">AWS EC2, S3, VPC</span><span class="chip">Terraform</span><span class="chip">Ansible</span></div></div>
+    <div class="card"><h3 style="font-size:1.1rem;margin-bottom:10px">Containers and CI/CD</h3><div class="chips"><span class="chip">Docker</span><span class="chip">Compose</span><span class="chip">GitHub Actions</span><span class="chip">GHCR</span></div></div>
+    <div class="card"><h3 style="font-size:1.1rem;margin-bottom:10px">Kubernetes</h3><div class="chips"><span class="chip">k3s</span><span class="chip">Minikube</span><span class="chip">Argo CD</span><span class="chip">kubectl</span></div></div>
+    <div class="card"><h3 style="font-size:1.1rem;margin-bottom:10px">Systems and dev</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Bash</span><span class="chip">Git</span><span class="chip">Nginx</span><span class="chip">Python and Flask</span><span class="chip">Node.js</span></div></div>
+    <div class="card"><h3 style="font-size:1.1rem;margin-bottom:10px">Learning now</h3><div class="chips"><span class="chip soft">Jenkins</span><span class="chip soft">Prometheus</span><span class="chip soft">Grafana</span><span class="chip soft">AWS Cloud Practitioner</span></div></div>
+  </div>
+</section>
+
+<section id="credentials">
+  <h2>Credentials</h2>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3 style="font-size:1.1rem">DevOps Engineering – Assessment Passed</h3><p style="margin:8px 0 0">Professional level badge and certificate, INFOTICS Academy, December 2026.</p></div>
+    <div class="card"><h3 style="font-size:1.1rem">AWS Cloud Architect Course</h3><p style="margin:8px 0 0">Course completed.</p></div>
+    <div class="card"><h3 style="font-size:1.1rem">BS Software Engineering</h3><p style="margin:8px 0 0">University of Haripur.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="sub">I’m looking for entry-level DevOps and cloud roles, and small freelance projects.</p>
+  <div class="btns" style="margin-top:0">
+    <a class="btn main" href="mailto:usamagohar26@gmail.com">usamagohar26@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/usama-gohar-a33a35339">LinkedIn</a>
+    <a class="btn" href="https://github.com/Usama1442">GitHub</a>
+  </div>
+</section>
+<footer>© Usama Gohar · Islamabad, Pakistan</footer>
+</main>
+<script>
+(function(){
+var D={
+ops:[["Request path",["User browser","Nginx|port 80","Gunicorn|port 5000","Flask app","psutil|live Linux metrics"],1],
+["Provisioned by Terraform",["Terraform","EC2 instance|Ubuntu","Security group|HTTP 80 open","Nginx + Gunicorn + app"],1],
+["Endpoints exposed",["/","/api/status","/health","/ready","/metrics"],0]],
+cicd:[["Pipeline",["Developer push","GitHub","GitHub Actions","Docker build","GHCR|image registry","k3s|on AWS EC2"],1],
+["Runtime",["NodePort Service","2 app replicas|pods"],1],
+["Server setup",["Ansible","EC2 server|configured"],1]],
+argo:[["GitOps flow",["Edit manifest|replicas 2 → 3","GitHub repo|source of truth","Argo CD|manual sync","Kubernetes cluster","NGINX pods|3/3 running"],1],
+["Manifests kept in the repo",["Namespace","Deployment","NodePort Service"],0]],
+mini:[["Deploy",["kubectl apply|YAML manifests","Deployment","Pods|Nginx"],1],
+["Traffic",["User","Service","Pods"],1],
+["Storage",["PVC|claim","PV|volume","Pod mount"],1]],
+ansible:[["Automation",["Control node|inventory file","SSH","Linux servers","ansible ping|connectivity test","package module|install Nginx with sudo"],1]],
+node:[["Path",["Node.js app","Dockerfile","Docker image","Minikube|local Kubernetes","GitHub, CI/CD, AWS|planned"],1]],
+git:[["Workflow",["commit","branch","merge","revert","push","GitHub Actions"],1]]};
+document.querySelectorAll('.flow').forEach(function(el){
+(D[el.getAttribute('data-k')]||[]).forEach(function(l){
+var lane=document.createElement('div');lane.className='lane';
+var lab=document.createElement('div');lab.className='lane-l';lab.textContent=l[0];lane.appendChild(lab);
+var ns=document.createElement('div');ns.className='nodes';if(!l[2])ns.style.gap='8px';
+l[1].forEach(function(n,i){
+if(i&&l[2]){var a=document.createElement('span');a.className='arr';a.textContent='→';ns.appendChild(a)}
+var p=n.split('|'),d=document.createElement('div');d.className='node';d.textContent=p[0];
+if(p[1]){var s=document.createElement('small');s.textContent=p[1];d.appendChild(s)}
+ns.appendChild(d)});
+lane.appendChild(ns);el.appendChild(lane)})});
+var t=document.getElementById('third'),s=document.getElementById('thirdState'),st=document.getElementById('status');
+function set(n){t.classList.toggle('on',n===3);s.textContent=n===3?'Running':'Not created';st.textContent='deployment/nginx  '+n+'/'+n+' ready'}
+document.getElementById('scale').addEventListener('click',function(){set(3)});
+document.getElementById('reset').addEventListener('click',function(){set(2)});
+})();
+</script>
+</body>
+</html>
